@@ -12,5 +12,37 @@
     "brier": 0.21503336396278916,
     "log_loss": 0.6220300739334478,
     "roc_auc": 0.5
-  }
+  },
+  "calibration": [
+    {
+      "band": "(-0.001, 0.2]",
+      "rows": 0,
+      "predicted": null,
+      "observed": null
+    },
+    {
+      "band": "(0.2, 0.4]",
+      "rows": 3,
+      "predicted": 0.3575643731132758,
+      "observed": 0.0
+    },
+    {
+      "band": "(0.4, 0.6]",
+      "rows": 40,
+      "predicted": 0.5242106639779311,
+      "observed": 0.6
+    },
+    {
+      "band": "(0.6, 0.8]",
+      "rows": 100,
+      "predicted": 0.7112814676632949,
+      "observed": 0.63
+    },
+    {
+      "band": "(0.8, 1.0]",
+      "rows": 90,
+      "predicted": 0.8299998534375838,
+      "observed": 0.8222222222222222
+    }
+  ]
 }
