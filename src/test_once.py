@@ -6,7 +6,7 @@ from pathlib import Path
 import joblib
 import pandas as pd
 
-from src.train import FEATURES, TARGET, metrics
+from src.train import FEATURES, TARGET, calibration, metrics
 
 MODEL = Path("models/model.joblib")
 CHOICE = Path("models/chosen.json")
@@ -38,6 +38,13 @@ def test_once():
     prior = pd.read_parquet("data/splits/train.parquet", columns=[TARGET])[TARGET].mean()
     result = {"month": joined.forecast_month.unique().tolist(), "rows": len(joined),
               "model": metrics(joined[TARGET], p), "baseline": metrics(joined[TARGET], [prior] * len(joined))}
+    bands = calibration(joined[TARGET], p, n=5)
+    result["calibration"] = [
+        {"band": str(band), "rows": int(row.rows),
+         "predicted": None if pd.isna(row.mean_prediction) else float(row.mean_prediction),
+         "observed": None if pd.isna(row.actual_share) else float(row.actual_share)}
+        for band, row in bands.iterrows()
+    ]
     with TEST_RESULT.open("x") as out:
         json.dump(result, out, indent=2)
     return result
