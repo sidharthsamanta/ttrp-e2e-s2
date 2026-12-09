@@ -53,5 +53,5 @@ def test_calibration_has_ten_equal_width_bands():
     actual = pd.Series([0, 1] * 5)
     reported = calibration(actual, [0.05 + i / 10 for i in range(10)], n=10)
     assert reported["rows"].tolist() == [1] * 10
-    assert [round(x, 2) for x in reported.index.right] == [i / 10 for i in range(1, 11)]
+    assert [round(x, 2) for x in reported.index.categories.right] == [i / 10 for i in range(1, 11)]
     assert reported["actual_share"].tolist() == actual.tolist()
