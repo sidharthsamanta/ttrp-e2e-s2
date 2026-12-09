@@ -32,7 +32,9 @@ MODEL ?= tree
 .PHONY: train
 train:
 	$(PY) -m src.train $(MODEL)
+	$(PY) -m src.calibrate
 
 .PHONY: score
 score:
 	$(PY) -m src.score --source events
+	$(PY) -m src.call_list
