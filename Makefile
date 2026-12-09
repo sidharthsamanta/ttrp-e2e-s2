@@ -38,3 +38,7 @@ train:
 score:
 	$(PY) -m src.score --source events
 	$(PY) -m src.call_list
+
+.PHONY: serve
+serve:
+	$(PY) -m uvicorn src.service:app --host 0.0.0.0 --port 8000
