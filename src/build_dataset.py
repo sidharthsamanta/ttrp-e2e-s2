@@ -99,7 +99,7 @@ def main():
         line_stats = items.assign(value=lambda i: i.Quantity * i.Unit_Price_INR).groupby("Order_ID").agg(
             units=("Quantity", "sum"), value=("value", "sum"))
         order_export = orders.join(line_stats, on="Order_ID")
-        pd.concat([order_export, order_export.iloc[:1]], ignore_index=True).to_parquet(OUTPUT / "orders.parquet", index=False)
+        order_export.to_parquet(OUTPUT / "orders.parquet", index=False)
     table.to_parquet(OUTPUT / "customer_month.parquet", index=False)
     (REPORTS / "validation_report.json").write_text(json.dumps({
         "rows": len(table), "months": sorted(table.forecast_month.unique()),
