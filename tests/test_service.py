@@ -21,3 +21,14 @@ def test_model_metadata_uses_run_record(tmp_path, monkeypatch):
     (tmp_path / "reports" / "run.json").write_text('{"model_sha256":"a", "data_sha":"b"}')
     monkeypatch.chdir(tmp_path)
     assert TestClient(service.app).get("/model").json() == {"model_sha256": "a", "data_sha": "b"}
+
+
+def test_csv_scores_and_failures(monkeypatch):
+    monkeypatch.setattr(service, "scores", lambda: {"A": 0.9})
+    client = TestClient(service.app)
+    def upload(data):
+        return client.post("/score/csv", files={"file": ("orders.csv", data, "text/csv")})
+    assert upload(b"Customer_ID\nA\n").text.splitlines() == ["Customer_ID,p_buy", "A,0.9"]
+    unknown = upload(b"Customer_ID\nB\n")
+    assert unknown.status_code == 404 and unknown.json() == {"error": "Unknown customer: B"}
+    assert upload(b"A" * (1024 * 1024 + 1)).status_code == 413
