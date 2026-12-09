@@ -44,3 +44,11 @@ def test_calibration_counts_and_averages_known_probabilities():
     assert result.iloc[0]["mean_prediction"] == pytest.approx(0.05)
     assert result.iloc[0]["actual_share"] == pytest.approx(0.5)
     assert metrics(y, [0.0, 0.1, 0.45, 1.0])["log_loss"] > 0
+
+
+def test_calibration_reports_each_populated_bin_mean_and_actual_share():
+    from src.train import calibration
+    result = calibration(pd.Series([0, 1, 1, 0, 1]), [0.1, 0.3, 0.5, 0.7, 0.9])
+    assert result["rows"].tolist() == [1, 1, 1, 1, 1]
+    assert result["mean_prediction"].tolist() == pytest.approx([0.1, 0.3, 0.5, 0.7, 0.9])
+    assert result["actual_share"].tolist() == [0, 1, 1, 0, 1]
