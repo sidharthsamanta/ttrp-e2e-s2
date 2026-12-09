@@ -1,0 +1,1 @@
+I compare original and calibrated probabilities on the temporal validation window. The January list contains the forty highest probabilities with customer ID as the tie-breaker. Their sum is the expected number of buyers.
