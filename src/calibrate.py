@@ -27,7 +27,7 @@ def main():
     calibrated.fit(train[FEATURES], train[TARGET])
     probs = calibrated.predict_proba(validation[FEATURES])[:, 1]
     corrected = metrics(validation[TARGET], probs)
-    chosen = corrected["brier"] < original["brier"]
+    chosen = bool(corrected["brier"] < original["brier"])
     calibration(validation[TARGET], probs, n=10).to_csv("reports/calibration_10.csv")
     if chosen:
         joblib.dump(calibrated, "models/model.joblib")
